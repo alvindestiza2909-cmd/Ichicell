@@ -12,6 +12,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Prepare web assets folder
+        run: |
+          mkdir -p www/fonts
+          cp index.html app.css manifest.json sw.js *.png www/
+          cp *.woff2 www/fonts/
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -34,7 +40,7 @@ jobs:
           npx cap sync android
 
       - name: Configure Bluetooth and RawBT manifest entries
-        run: python3 scripts/configure-manifest.py
+        run: python3 configure-manifest.py
 
       - name: Build Debug APK
         working-directory: android
